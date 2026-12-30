@@ -12,7 +12,22 @@
     }
     return "";
   }
-
+function readEmailValue() {
+  var selectors = [
+    'input[type="email"]',
+    'input[id*="email" i]',
+    'input[name*="email" i]',
+    'input[placeholder*="email" i]'
+  ];
+  for (var i = 0; i < selectors.length; i++) {
+    var nodes = document.querySelectorAll(selectors[i]);
+    for (var j = 0; j < nodes.length; j++) {
+      var val = (nodes[j].value || "").trim();
+      if (val && val.indexOf("@") !== -1) return val;
+    }
+  }
+  return "";
+}
   function extractCredentialsFromPage() {
     var text = document.body ? document.body.innerText || "" : "";
     var urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
@@ -29,12 +44,7 @@
         'input[name*="client" i][name*="id" i]',
         'input[readonly]'
       ]),
-      email: readFieldValue([
-        'input[type="email"]',
-        'input[id*="email" i]',
-        'input[name*="email" i]',
-        'input[placeholder*="email" i]'
-      ]),
+email: readEmailValue(),
       appUrl: urlMatch ? urlMatch[0] : window.location.origin,
       password: passMatch ? passMatch[1] : ""
     };
