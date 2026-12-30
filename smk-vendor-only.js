@@ -62,15 +62,15 @@
 
         var label = (target.textContent || "").toLowerCase();
         var href = (target.getAttribute("href") || "").toLowerCase();
-        var isWhatsAppTrigger =
-          href.indexOf("wa.me") !== -1 ||
-          href.indexOf("whatsapp") !== -1 ||
-          (label.indexOf("whatsapp") !== -1 &&
-            (label.indexOf("send") !== -1 ||
-              label.indexOf("share") !== -1 ||
-              label.indexOf("onboard") !== -1 ||
-              label.indexOf("link") !== -1));
-
+       var isWhatsAppTrigger =
+  href.indexOf("wa.me") !== -1 ||
+  href.indexOf("whatsapp") !== -1 ||
+  label.indexOf("wa sheet link") !== -1 ||
+  ((label.indexOf("whatsapp") !== -1 || /\bwa\b/.test(label)) &&
+    (label.indexOf("send") !== -1 ||
+     label.indexOf("share") !== -1 ||
+     label.indexOf("onboard") !== -1 ||
+     label.indexOf("link") !== -1));
         if (!isWhatsAppTrigger) return;
         if (target.dataset.smkEmailFired === "1") return;
         target.dataset.smkEmailFired = "1";
