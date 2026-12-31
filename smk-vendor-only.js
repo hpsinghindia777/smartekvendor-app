@@ -47,25 +47,31 @@ function readEmailValue() {
   }
   return "";
 }
-  function readPasswordValue() {
+ function readPasswordValue() {
+  // 1. First try reading the actual Password/PIN from the visible page text
+  var text = document.body ? document.body.innerText || "" : "";
+  var match = text.match(/(?:password|pass|pwd|pin)\s*[:=\-]\s*([^\s\n]+)/i);
+  if (match && match[1] && !/^AQ\./i.test(match[1])) {
+    return match[1];
+  }
+
+  // 2. Fallback: check inputs, but skip hidden/API-key fields
   var selectors = [
-    'input[type="password"]',
     'input[id*="pass" i]',
     'input[name*="pass" i]',
     'input[placeholder*="pass" i]',
     'input[id*="pin" i]',
-    'input[name*="pin" i]'
+    'input[name*="pin" i]',
+    'input[type="password"]'
   ];
   for (var i = 0; i < selectors.length; i++) {
     var nodes = document.querySelectorAll(selectors[i]);
     for (var j = 0; j < nodes.length; j++) {
       var val = (nodes[j].value || "").trim();
-      if (val) return val;
+      if (val && !/^AQ\./i.test(val) && val.length <= 24) return val;
     }
   }
-  var text = document.body ? document.body.innerText || "" : "";
-  var match = text.match(/(?:password|pass|pwd|pin)\s*[:=\-]\s*([^\s\n]+)/i);
-  return match ? match[1] : "";
+  return "";
 }
   function extractCredentialsFromPage() {
     var text = document.body ? document.body.innerText || "" : "";
