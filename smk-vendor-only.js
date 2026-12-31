@@ -93,7 +93,7 @@ function readEmailValue() {
         'input[readonly]'
       ]),
 email: readEmailValue(),
-   appUrl: urlMatch.length > 0 ? urlMatch[0] : "",   
+   appUrl: "https://smartekapp.pages.dev/", 
  password: readPasswordValue()    };
   }
 
