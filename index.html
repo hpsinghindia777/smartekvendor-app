@@ -3353,8 +3353,17 @@ function removeSmartekDemoData(){
       const cleanWa = wa.replace(/\D/g, "");
       const num = cleanWa.length === 10 ? "91" + cleanWa : cleanWa;
 
-      const msg = `Welcome to SmarTek Automation!\n• Company: ${comp}\n• Unique Client ID: ${clientId}\n• Tier: ${selectedTier === "multi" ? "Multi Branch" : "Single Branch"} (${selectedStaff} Staff)\n• Plan: ${p.label} — Offer ${formatRs(p.offer)} + Setup ${formatRs(p.setupAmt)} = Total ${formatRs(p.total)}\n\n📋 *Onboarding Sheet Links:*\n• Google Sheet (Fill Online / Copy): https://docs.google.com/spreadsheets/d/17E70iR0Gt9so1xLN9fWLQPgvlNWfcpEZSUMVbz3YgFA/edit?usp=drivesdk\n• Printable PDF Sheet: https://drive.google.com/file/d/1ZOw8uMLDkwkkoMzGZxjo_lPidggp6K3w/view?usp=drivesdk\n\nPlease fill the 5-column Onboarding Sheet (Business Details + Owner/Partner 1-2, Manager 1-2, Supervisor 1-2 & Staff 1-10) and email it back to:\n${em1 || "SmartekAutomation777@gmail.com"}`;
+      const ownerPin = (typeof generateSelfVerifyingRolePin === "function")
+        ? generateSelfVerifyingRolePin("1", "OWNER_" + clientId)
+        : String(Math.floor(100000 + Math.random() * 900000));
+      const baseAppUrl = (typeof getShareableAppBaseUrl === "function")
+        ? getShareableAppBaseUrl()
+        : "https://smartekapp.pages.dev";
+      const appLoginLink = `${baseAppUrl}?role=owner&shop=${encodeURIComponent(clientId)}&pin=${encodeURIComponent(ownerPin)}&dlock=1`;
+
+      const msg = `Welcome to SmarTek Automation!\n• Company: ${comp}\n• Unique Client ID: ${clientId}\n• Tier: ${selectedTier === "multi" ? "Multi Branch" : "Single Branch"} (${selectedStaff} Staff)\n• Plan: ${p.label} — Offer ${formatRs(p.offer)} + Setup ${formatRs(p.setupAmt)} = Total ${formatRs(p.total)}\n\n🔑 *Your App Login Details:*\n• App Link: ${appLoginLink}\n• 6-Digit Owner Password: *${ownerPin}*\n\n📋 *Onboarding Sheet Links:*\n• Google Sheet (Fill Online / Copy): https://docs.google.com/spreadsheets/d/17E70iR0Gt9so1xLN9fWLQPgvlNWfcpEZSUMVbz3YgFA/edit?usp=drivesdk\n• Printable PDF Sheet: https://drive.google.com/file/d/1ZOw8uMLDkwkkoMzGZxjo_lPidggp6K3w/view?usp=drivesdk\n\nPlease fill the 5-column Onboarding Sheet (Business Details + Owner/Partner 1-2, Manager 1-2, Supervisor 1-2 & Staff 1-10) and email it back to:\n${em1 || "SmartekAutomation777@gmail.com"}`;
       const waUrl = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+
       const w = window.open(waUrl, "_blank");
       if(!w && typeof window.openWhatsappLiveDispatchModal === "function"){
         window.openWhatsappLiveDispatchModal(num, msg, waUrl);
